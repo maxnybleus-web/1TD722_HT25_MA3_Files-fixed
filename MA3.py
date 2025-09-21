@@ -57,10 +57,10 @@ def sphere_volume(n, d): #Ex2, approximation
     #n is the number of points
     # d is the number of dimensions of the sphere 
 
-    zero_vector = [np.array([random.uniform(-1,1) for _ in range (d)]) for _ in range(n)]
+    points = [np.array([random.uniform(-1,1) for _ in range (d)]) for _ in range(n)]
     #print(type(zero_vector))
     
-    points_inside = np.array(list(filter(lambda p: np.sum(p**2) <=1, zero_vector)))
+    points_inside = np.array(list(filter(lambda p: np.sum(p**2) <=1, points)))
     
     volume_sphere = len(points_inside)/ n * (2**d)
 
@@ -90,15 +90,15 @@ def sphere_volume_parallel1(n,d,np=10):
     #n is the number of points
     # d is the number of dimensions of the sphere
     #np is the number of processes
-    p = [(n, d) for _ in range(np)]
+    points = [(n, d) for _ in range(np)]
 
     with future.ProcessPoolExecutor() as ex:
          
-         results = list(ex.map(dummy, p))
+         results = list(ex.map(dummy, points))
     
     
     
-    return sum(list(results))/np
+    return sum((results))/np
     
    
     
